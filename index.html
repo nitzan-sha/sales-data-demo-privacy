@@ -33,13 +33,14 @@ a{color:#00606f;overflow-wrap:anywhere}
 
 <h2>מה הדמו עושה</h2>
 <p>זה אותו דמו ב-WhatsApp וב-Microsoft Teams. זה דמו על נתוני מכירות מומצאים. שואלים שאלה, והתשובה נשענת על שכבה סמנטית ארגונית, בהתאם להרשאות שלך. התשובה מופקת מתוך Power BI בעזרת בינה מלאכותית ועלולה לכלול טעויות.</p>
-<p>תוכנת מחשב יצרה את נתוני המכירות, והם לא מתארים עסק אמיתי. המידע עליך הוא אמיתי: שם החשבון והשאלות, וב-WhatsApp גם מספר הטלפון ושם הפרופיל.</p>
+<p>תוכנת מחשב יצרה את נתוני המכירות, והם לא מתארים עסק אמיתי. המידע עליך הוא אמיתי: שם החשבון והשאלות, וב-WhatsApp גם מספר הטלפון, שם הפרופיל וההקלטות הקוליות, אם שולחים.</p>
 <p>ב-WhatsApp הדמו מיועד רק לאנשים שהזמנתי ושאימתתי את הטלפון שלהם. מי שלא הוזמן ושולח הודעה ב-WhatsApp לא יקבל תשובה, אבל הפרטים שלו עשויים להישמר כפי שמתואר בהמשך. אל תשלחו מידע רגיש או מידע על אנשים אחרים.</p>
 
 <h2>איזה מידע מתקבל, ולמה</h2>
 <ul>
 <li><strong>מ-WhatsApp:</strong> מזהה משתמש, ובדרך כלל גם מספר טלפון ושם פרופיל. הם נחוצים כדי להשיב לך, לזהות את החיבור שלך ולהציג בעמוד ההתחברות לאיזה טלפון הוא שייך.</li>
 <li><strong>ההודעה שלך:</strong> כדי לענות עליה.</li>
+<li><strong>הודעה קולית ב-WhatsApp:</strong> אם החשבון שלך מחובר ושלחת הודעה קולית, השרת מוריד את ההקלטה מ-Meta ושולח אותה ל-Azure AI Speech של Microsoft, כדי להמיר אותה לטקסט בעברית. מכאן הטקסט מטופל כמו שאלה כתובה, והתשובה הכתובה נפתחת במה שהובן. הקלטה של מי שלא מחובר לא מורדת מ-Meta. אחרי התשובה הכתובה מגיעה גם תשובה קולית: המשפטים הראשונים של התשובה נשלחים ל-Azure AI Speech, שיוצר מהם קול ממוחשב.</li>
 <li><strong>מ-Microsoft, אחרי ההתחברות:</strong> שם החשבון ואישורי גישה, כדי לקרוא את הנתונים לפי ההרשאות שלך. הסיסמה לא מגיעה אליי.</li>
 </ul>
 <p>אני לא מוכר את המידע ולא משתמש בו לפרסום.</p>
@@ -59,19 +60,22 @@ a{color:#00606f;overflow-wrap:anywhere}
 <dd>נכתבים לדיסק בזמן הכנת התשובה, בלי הצפנה של הדמו, ונמחקים בסיומה. ב-WhatsApp, אם הייתה תקלה באמצע, הם נמחקים בהפעלה הבאה.</dd>
 <dt>שלוש השאלות והתשובות האחרונות</dt>
 <dd>בזיכרון המחשב בלבד, כדי להבין שאלות המשך. אחרי שעה בלי הודעות לא משתמשים בהן. הן נמחקות כשמגיעה הודעה אחרי השעה הזו, או כשהדמו נכבה.</dd>
+<dt>ההקלטה הקולית והתשובה הקולית</dt>
+<dd>בזיכרון המחשב בלבד, בזמן הטיפול בהודעה. הן לא נכתבות לדיסק, והיומן לא כולל את הקול או את הטקסט שלהן.</dd>
 </dl>
 <p>השרת כותב רישומים טכניים ורישומי בקשות, כולל כתובות ה-IP של הפונים לשרת, לקובץ יומן זמני במחשב שלי. פרמטרים בכתובות הבקשות אינם נרשמים. היומן אינו כולל תוכן הודעות WhatsApp, מספרי טלפון, אסימוני גישה או קישורי התחברות. אמחק את היומן עם נתוני הדמו עד 1.2.2027.</p>
 
 <h2>למי המידע עובר</h2>
 <ul>
-<li><strong>Meta (WhatsApp):</strong> ההודעות והתשובות, ושם החשבון שהתחבר. לפי Meta, הודעות נשמרות אצלה עד 30 יום. כשהבוט שולח ב-WhatsApp תמונה של גרף שנוצר, התמונה מועלית ל-Meta, ו-Meta עשויה לשמור מדיה שהועלתה עד 30 יום. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security">פרטים באתר Meta</a></li>
+<li><strong>Meta (WhatsApp):</strong> ההודעות והתשובות, ושם החשבון שהתחבר. לפי Meta, הודעות נשמרות אצלה עד 30 יום. כשהבוט שולח ב-WhatsApp תמונה של גרף שנוצר, התמונה מועלית ל-Meta, ו-Meta עשויה לשמור מדיה שהועלתה עד 30 יום. הודעה קולית ששולחים נמצאת אצל Meta, והשרת מוריד אותה משם. גם התשובה הקולית מועלית ל-Meta ונשלחת כהודעה קולית ב-WhatsApp, ו-Meta עשויה לשמור אותה עד 30 יום. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security">פרטים באתר Meta</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media">מדיה ב-WhatsApp</a></li>
+<li><strong>Azure AI Speech של Microsoft:</strong> ההקלטה הקולית, כדי להמיר אותה לטקסט, והמשפטים הראשונים של התשובה, כדי ליצור את התשובה הקולית. לפי Microsoft, <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security">שירות ההמרה לטקסט לא שומר את ההקלטה או את הטקסט אחרי שהוא מחזיר את התוצאה</a>, ו<a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/text-to-speech/data-privacy-security">הטקסט והקול של הקראה בקולות המובנים לא נשמרים ברישומים שלה</a>.</li>
 <li><strong>GitHub Copilot וספק המודל שהוא מפעיל:</strong> השאלה, השאלות והתשובות האחרונות, תיאור מבנה הנתונים והנתונים שנשלפו. הדמו לא מצרף מספר טלפון, שם פרופיל, שם חשבון או אישורי גישה. הדמו פועל עם חשבון Copilot Business שארגון מספק. GitHub מצהירה שהיא <a href="https://docs.github.com/en/copilot/reference/ai-models/model-hosting">לא מאמנת מודלים על מידע של לקוחות Copilot Business</a>. <a href="https://copilot.github.trust.page/faq">לפי GitHub</a>, בשימוש דרך Copilot CLI השאלות והתשובות לא נשמרות אצלה כברירת מחדל, ובסוגי שימוש אחרים הן נשמרות כל עוד החשבון קיים. הדמו מפעיל את Copilot CLI דרך ערכת הפיתוח של GitHub, ולא מצאתי הצהרה של GitHub איזה כלל חל במקרה כזה. נתוני שימוש נשמרים אצלה שנתיים.</li>
 <li><strong>Microsoft:</strong> ההתחברות ו-Power BI פועלים בסביבת Microsoft של ארגון, עם חשבון ארגוני. Power BI מקבל את השאילתות בשם המשתמש שהתחבר. מנהלי המערכת של הסביבה עשויים לראות רישומים של ההתחברות והשימוש. התקשורת לשרת עוברת בשירות dev tunnels של Microsoft. <a href="https://privacy.microsoft.com/privacystatement">הצהרת הפרטיות של Microsoft</a></li>
 </ul>
 <p>החברות האלה עשויות לעבד מידע מחוץ לישראל. העמוד הזה מתארח ב-GitHub Pages, ו-GitHub רושמת את כתובת ה-IP של מי שנכנס אליו.</p>
 
 <h2>איך מוחקים</h2>
-<p><strong>ב-WhatsApp:</strong> כתבו <strong>נתק</strong>. החיבור, אישורי הגישה, הקישור הפתוח והשיחה שבזיכרון נמחקים מיד, ושאלה שעדיין רצה נעצרת. הסימון המקודד נשאר לתקופה שמופיעה למעלה.</p>
+<p><strong>ב-WhatsApp:</strong> כתבו <strong>נתק</strong>. החיבור, אישורי הגישה, הקישור הפתוח והשיחה שבזיכרון נמחקים מיד, ושאלה שעדיין רצה נעצרת. הסימון המקודד נשאר לתקופה שמופיעה למעלה. הודעה קולית לא מנתקת, צריך לכתוב.</p>
 <p><strong>במייל:</strong> כתבו אל <a href="mailto:nitzan.s@u-btech.com" dir="ltr">nitzan.s@u-btech.com</a> ואמחק את כל מה ששמור עליך במחשב שמריץ את הדמו, גם אם לא התחברת מעולם. באותה כתובת אפשר לבקש לדעת מה שמור עליך או לתקן אותו.</p>
 <p>המחיקה לא כוללת את השיחה בטלפון שלך, מידע שכבר עבר ל-Meta, ל-GitHub או ל-Microsoft, או את האישור שנתת לאפליקציה בחשבון Microsoft.</p>
 </section>
@@ -85,13 +89,14 @@ a{color:#00606f;overflow-wrap:anywhere}
 
 <h2>What the demo does</h2>
 <p>The same demo is available on WhatsApp and Microsoft Teams. This is a demo using invented sales data. You ask a question, and the answer draws on an organisational semantic layer according to your permissions. The answer comes from Power BI with the help of artificial intelligence and may contain mistakes.</p>
-<p>A computer program generated the sales data, and it does not describe a real business. The information about you is real: your account name and questions, and on WhatsApp, your phone number and profile name.</p>
+<p>A computer program generated the sales data, and it does not describe a real business. The information about you is real: your account name and questions, and on WhatsApp, your phone number, profile name and voice recordings, if you send any.</p>
 <p>On WhatsApp, the demo is only for people I invited and whose phones I verified. Anyone else who sends a WhatsApp message gets no answer, but their details may be stored as described below. Do not send sensitive information or information about other people.</p>
 
 <h2>What information is received, and why</h2>
 <ul>
 <li><strong>From WhatsApp:</strong> a user ID, and usually a phone number and profile name. They are needed to reply to you, recognise your connection and show on the sign-in page which phone it belongs to.</li>
 <li><strong>Your message:</strong> to answer it.</li>
+<li><strong>A voice message on WhatsApp:</strong> if your account is connected and you send a voice message, the server retrieves the recording from Meta and sends it to Microsoft's Azure AI Speech to turn it into Hebrew text. From then on the text is handled like a written question, and the written answer begins with what was understood. Recordings from people who are not connected are not retrieved from Meta. After the written answer, a spoken answer follows: the first sentences of the answer are sent to Azure AI Speech, which turns them into a computer-generated voice.</li>
 <li><strong>From Microsoft, after sign-in:</strong> your account name and access credentials, to read the data according to your permissions. Your password never reaches me.</li>
 </ul>
 <p>I do not sell the information or use it for advertising.</p>
@@ -111,19 +116,22 @@ a{color:#00606f;overflow-wrap:anywhere}
 <dd>Written to disk while the answer is prepared, without encryption by the demo, and deleted when it is finished. On WhatsApp, if something crashed midway, they are deleted at the next start.</dd>
 <dt>The last three questions and answers</dt>
 <dd>In the computer's memory only, to understand follow-up questions. They are not used after an hour without messages. They are deleted when a message arrives after that hour, or when the demo is shut down.</dd>
+<dt>The voice recording and the spoken answer</dt>
+<dd>In the computer's memory only, while the message is handled. They are not written to disk, and the log does not contain their audio or text.</dd>
 </dl>
 <p>The server writes technical and request log entries, including client IP addresses, to a temporary log file on my computer. Query strings are omitted. The log does not contain WhatsApp message text, phone numbers, access tokens or sign-in links. I will delete the log along with the demo data by 1 February 2027.</p>
 
 <h2>Who receives information</h2>
 <ul>
-<li><strong>Meta (WhatsApp):</strong> the messages and answers, and the name of the account that signed in. Meta says it keeps messages for up to 30 days. When the bot sends a generated chart image on WhatsApp, the image is uploaded to Meta, and Meta may keep uploaded media for up to 30 days. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security">Details from Meta</a></li>
+<li><strong>Meta (WhatsApp):</strong> the messages and answers, and the name of the account that signed in. Meta says it keeps messages for up to 30 days. When the bot sends a generated chart image on WhatsApp, the image is uploaded to Meta, and Meta may keep uploaded media for up to 30 days. A voice message you send is held by Meta, and the server retrieves it from there. The spoken answer is also uploaded to Meta and sent as a WhatsApp voice message, and Meta may keep it for up to 30 days. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/data-privacy-and-security">Details from Meta</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media">WhatsApp media</a></li>
+<li><strong>Microsoft's Azure AI Speech:</strong> the voice recording, to turn it into text, and the first sentences of the answer, to create the spoken answer. According to Microsoft, <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security">the transcription service does not store the recording or the text after it returns the result</a>, and <a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/text-to-speech/data-privacy-security">text and audio for speech synthesis with its built-in voices are not stored in its logs</a>.</li>
 <li><strong>GitHub Copilot and the model provider it uses:</strong> the question, the recent questions and answers, a description of the data structure and the data retrieved. The demo does not attach a phone number, profile name, account name or access credentials. The demo runs on a Copilot Business account provided by an organisation. GitHub states that it <a href="https://docs.github.com/en/copilot/reference/ai-models/model-hosting">does not use Copilot Business customer data to train AI models</a>. <a href="https://copilot.github.trust.page/faq">According to GitHub</a>, questions and answers sent through Copilot CLI are not retained by default, and in other kinds of use they are retained for the life of the account. The demo runs Copilot CLI through GitHub's development kit, and I found no statement from GitHub on which rule applies in that case. GitHub keeps usage data for two years.</li>
 <li><strong>Microsoft:</strong> sign-in and Power BI run in an organisation's Microsoft environment, with an organisational account. Power BI receives the queries in the name of the signed-in user. The environment's administrators may see records of sign-in and use. Traffic to the server passes through Microsoft's dev tunnels service. <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a></li>
 </ul>
 <p>These companies may process information outside Israel. This page is hosted on GitHub Pages, and GitHub logs the IP address of anyone who visits it.</p>
 
 <h2>How to delete your information</h2>
-<p><strong>On WhatsApp:</strong> write <strong lang="he">נתק</strong> ("disconnect"). Your connection, access credentials, open link and the conversation in memory are deleted immediately, and a question that is still running is stopped. The coded mark stays for the period stated above.</p>
+<p><strong>On WhatsApp:</strong> write <strong lang="he">נתק</strong> ("disconnect"). Your connection, access credentials, open link and the conversation in memory are deleted immediately, and a question that is still running is stopped. The coded mark stays for the period stated above. A voice message does not disconnect you; you need to write it.</p>
 <p><strong>By email:</strong> write to <a href="mailto:nitzan.s@u-btech.com">nitzan.s@u-btech.com</a> and I will delete everything stored about you on the computer that runs the demo, even if you never signed in. You can use the same address to ask what is stored about you or to correct it.</p>
 <p>This does not delete the chat on your phone, information already passed to Meta, GitHub or Microsoft, or the permission you gave the app in your Microsoft account.</p>
 </section>
